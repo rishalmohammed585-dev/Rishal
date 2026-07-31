@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wanderlust | Explore the World</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col antialiased">
+
+  <!-- GLOBAL NAVIGATION HEADER -->
+  <nav class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" onclick="navigateTo('home')" class="text-2xl font-black text-white flex items-center gap-2">
+        <i data-lucide="compass" class="w-7 h-7 text-teal-400"></i> Wanderlust
+      </a>
+      
+      <!-- Page Navigation Links -->
+      <div class="flex items-center space-x-1 sm:space-x-6 text-sm font-medium">
+        <button onclick="navigateTo('home')" id="nav-home" class="nav-btn text-teal-400 font-semibold px-3 py-1.5 rounded-lg transition">Home</button>
+        <button onclick="navigateTo('destinations')" id="nav-destinations" class="nav-btn text-slate-400 hover:text-white px-3 py-1.5 rounded-lg transition">Destinations</button>
+        <button onclick="navigateTo('planner')" id="nav-planner" class="nav-btn text-slate-400 hover:text-white px-3 py-1.5 rounded-lg transition">Itinerary Planner</button>
+        <button onclick="navigateTo('contact')" id="nav-contact" class="nav-btn text-slate-400 hover:text-white px-3 py-1.5 rounded-lg transition">Contact</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-grow">
+
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page-view space-y-16">
+      <!-- Hero -->
+      <header class="relative py-28 px-6 text-center bg-gradient-to-b from-teal-950/30 to-slate-900">
+        <span class="px-4 py-1.5 rounded-full border border-teal-500/30 bg-teal-500/10 text-teal-400 text-xs font-semibold uppercase tracking-wider mb-6 inline-block">
+          Your Next Journey Starts Here
+        </span>
+        <h1 class="text-5xl md:text-7xl font-extrabold text-white max-w-4xl mx-auto leading-tight mb-6">
+          Unforgettable Adventures Across <span class="text-teal-400">The Globe</span>
+        </h1>
+        <p class="text-slate-400 text-lg max-w-2xl mx-auto mb-8">
+          Find luxury escapes, budget tours, and custom-tailored itineraries designed for every style of traveler.
+        </p>
+        <div class="flex justify-center gap-4">
+          <button onclick="navigateTo('destinations')" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-6 py-3 rounded-xl transition">Explore 12+ Destinations</button>
+          <button onclick="navigateTo('planner')" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-6 py-3 rounded-xl border border-slate-700 transition">Plan a Trip</button>
+        </div>
+      </header>
+
+      <!-- Highlights Section -->
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 py-8">
+        <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-2xl">
+          <i data-lucide="map-pin" class="w-8 h-8 text-teal-400 mb-4"></i>
+          <h3 class="text-xl font-bold text-white mb-2">500+ Destinations</h3>
+          <p class="text-slate-400 text-sm">Hand-picked locations across all 7 continents curated by local travel experts.</p>
+        </div>
+        <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-2xl">
+          <i data-lucide="calendar" class="w-8 h-8 text-teal-400 mb-4"></i>
+          <h3 class="text-xl font-bold text-white mb-2">Custom Itineraries</h3>
+          <p class="text-slate-400 text-sm">Build personalized step-by-step travel plans with our free planner tool.</p>
+        </div>
+        <div class="bg-slate-800/40 border border-slate-800 p-6 rounded-2xl">
+          <i data-lucide="shield-check" class="w-8 h-8 text-teal-400 mb-4"></i>
+          <h3 class="text-xl font-bold text-white mb-2">24/7 Travel Support</h3>
+          <p class="text-slate-400 text-sm">Our team is always on standby to ensure your journeys run smoothly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: DESTINATIONS CATALOG (EXPANDED) -->
+    <section id="page-destinations" class="page-view hidden max-w-7xl mx-auto px-6 py-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <h2 class="text-4xl font-bold text-white mb-2">Explore Destinations</h2>
+          <p class="text-slate-400">Discover handcrafted travel packages across Europe, Asia, Americas, and the Tropics.</p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterRegion('all')" class="region-btn bg-teal-500 text-slate-950 font-semibold px-4 py-2 rounded-xl text-xs transition">All</button>
+          <button onclick="filterRegion('asia')" class="region-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold px-4 py-2 rounded-xl text-xs border border-slate-700 transition">Asia</button>
+          <button onclick="filterRegion('europe')" class="region-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold px-4 py-2 rounded-xl text-xs border border-slate-700 transition">Europe</button>
+          <button onclick="filterRegion('americas')" class="region-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold px-4 py-2 rounded-xl text-xs border border-slate-700 transition">Americas</button>
+          <button onclick="filterRegion('tropical')" class="region-btn bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold px-4 py-2 rounded-xl text-xs border border-slate-700 transition">Tropical</button>
+        </div>
+      </div>
+
+      <!-- Destination Cards Grid (12 Items) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="destinationsGrid">
+        
+        <!-- 1. Kyoto -->
+        <div class="dest-card bg-slate-800/50 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition" data-region="asia">
+          <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80" class="h-52 w-full object-cover" alt="Kyoto">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-teal-400 uppercase">Asia</span>
+            <h3 class="text-xl font-bold text-white mt-1">Kyoto, Japan</h3>
+            <p class="text-slate-400 text-sm mt-2">Historic shrines, traditional tea ceremonies, and bamboo groves.</p>
+            <div class="mt-6 flex justify-between items-center border-t border-slate-800 pt-4">
+              <span class="font-bold text-teal-400">$1,450 <span class="text-xs text-slate-500 font-normal">/ 7 days</span></span>
+              <button onclick="addToPlanner('Kyoto, Japan')" class="text-xs font-semibold bg-slate-700 hover:bg-teal-500 hover:text-slate-950 px-4 py-2 rounded-lg transition">Add to Planner</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Maldives -->
+        <div class="dest-card bg-slate-800/50 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition" data-region="tropical">
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=80" class="h-52 w-full object-cover" alt="Maldives">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-teal-400 uppercase">Tropical</span>
+            <h3 class="text-xl font-bold text-white mt-1">Maldives Islands</h3>
+            <p class="text-slate-400 text-sm mt-2">Luxurious overwater bungalows with crystal clear blue lagoons.</p>
+            <div class="mt-6 flex justify-between items-center border-t border-slate-800 pt-4">
+              <span class="font-bold text-teal-400">$2,100 <span class="text-xs text-slate-500 font-normal">/ 5 days</span></span>
+              <button onclick="addToPlanner('Maldives Islands')" class="text-xs font-semibold bg-slate-700 hover:bg-teal-500 hover:text-slate-950 px-4 py-2 rounded-lg transition">Add to Planner</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Swiss Alps -->
+        <div class="dest-card bg-slate-800/50 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition" data-region="europe">
+          <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=800&q=80" class="h-52 w-full object-cover" alt="Swiss Alps">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-teal-400 uppercase">Europe</span>
+            <h3 class="text-xl font-bold text-white mt-1">Swiss Alps, Switzerland</h3>
+            <p class="text-slate-400 text-sm mt-2">Breathtaking alpine trails, skiing, and scenic mountain train rides.</p>
+            <div class="mt-6 flex justify-between items-center border-t border-slate-800 pt-4">
+              <span class="font-bold text-teal-400">$1,850 <span class="text-xs text-slate-500 font-normal">/ 6 days</span></span>
+              <button onclick="addToPlanner('Swiss Alps')" class="text-xs font-semibold bg-slate-700 hover:bg-teal-500 hover:text-slate-950 px-4 py-2 rounded-lg transition">Add to Planner</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Santorini -->
+        <div class="dest-card bg-slate-800/50 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition" data-region="europe">
+          <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=800&q=80" class="h-52 w-full object-cover" alt="Santorini">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-teal-400 uppercase">Europe</span>
+            <h3 class="text-xl font-bold text-white mt-1">Santorini, Greece</h3>
+            <p class="text-slate-400 text-sm mt-2">Iconic whitewashed buildings overlooking Aegean sea sunsets.</p>
+            <div class="mt-6 flex justify-between items-center border-t border-slate-800 pt-4">
+              <span class="font-bold text-teal-400">$1,620 <span class="text-xs text-slate-500 font-normal">/ 6 days</span></span>
+              <button onclick="addToPlanner('Santorini, Greece')" class="text-xs font-semibold bg-slate-700 hover:bg-teal-500 hover:text-slate-950 px-4 py-2 rounded-lg transition">Add to Planner</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Banff -->
+        <div class="dest-card bg-slate-800/50 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition" data-region="americas">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" class="h-52 w-full object-cover" alt="Banff">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-teal-400 uppercase">Americas</span>
+            <h3 class="text-xl font-bold text-white mt-1">Banff National Park, Canada</h3>
+            <p class="text-slate-400 text-sm mt-2">Glacial turquoise lakes, rugged mountain peaks, and wild trails.</p>
+            <div class="mt-6 flex justify-between items-center border-t border-slate-800 pt-4">
+              <span class="font-bold text-teal-400">$1,150 <span class="text-xs text-slate-500 font-normal">/ 5 days</span></span>
+              <button onclick="addToPlanner('Banff National Park')" class="text-xs font-semibold bg-slate-700 hover:bg-teal-500 hover:text-slate-950 px-4 py-2 rounded-lg transition">Add to Planner</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Bali -->
+        <div class="dest-card bg-slate-800/50 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition" data-region="tropical">
+          <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" class="h-52 w-full object-cover" alt="Bali">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-teal-400 uppercase">Tropical</span>
+            <h3 class="text-xl font-bold text-white mt-1">Bali, Indonesia</h3>
+            <p class="text-slate-400 text-sm mt-2">Lush rice terraces, spiritual temples, and surf beaches.</p>
+            <div class="mt-6 flex justify-between items-center border-t border-slate-800 pt-4">
+              <span class="font-bold text-teal-400">$890 <span class="text-xs text-slate-500 font-normal">/ 7 days</span></span>
+              <button onclick="addToPlanner('Bali, Indonesia')" class="text-xs font-semibold bg-slate-700 hover:bg-teal-500 hover:text-slate-950 px-4 py-2 rounded-lg transition">Add to Planner</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Machu Picchu -->
+        <div class="dest-card bg-slate-800/50 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition" data-region="americas">
+          <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=800&q=80" class="h-52 w-full object-cover" alt="Machu Picchu">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-teal-400 uppercase">Americas</span>
+            <h3 class="text-xl font-bold text-white mt-1">Machu Picchu, Peru</h3>
+            <p class="text-slate-400 text-sm mt-2">Ancient Inca citadel set high in the Andes Mountains.</p>
+            <div class="mt-6 flex justify-between items-center border-t border-slate-800 pt-4">
+              <span class="font-bold text-teal-400">$1,300 <span class="text-xs text-slate-500 font-normal">/ 6 days</span></span>
+              <button onclick="addToPlanner('Machu Picchu, Peru')" class="text-xs font-semibold bg-slate-700 hover:bg-teal-500 hover:text-slate-950 px-4 py-2 rounded-lg transition">Add to Planner</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Paris -->
+        <div class="dest-card bg-slate-800/50 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition" data-region="europe">
+          <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80" class="h-52 w-full object-cover" alt="Paris">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-teal-400 uppercase">Europe</span>
+            <h3 class="text-xl font-bold text-white mt-1">Paris, France</h3>
+            <p class="text-slate-400 text-sm mt-2">Classic European romance, world-famous museums, and cafes.</p>
+            <div class="mt-6 flex justify-between items-center border-t border-slate-800 pt-4">
+              <span class="font-bold text-teal-400">$1,550 <span class="text-xs text-slate-500 font-normal">/ 5 days</span></span>
+              <button onclick="addToPlanner('Paris, France')" class="text-xs font-semibold bg-slate-700 hover:bg-teal-500 hover:text-slate-950 px-4 py-2 rounded-lg transition">Add to Planner</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Cairo -->
+        <div class="dest-card bg-slate-800/50 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition" data-region="asia">
+          <img src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=800&q=80" class="h-52 w-full object-cover" alt="Cairo">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-teal-400 uppercase">Middle East</span>
+            <h3 class="text-xl font-bold text-white mt-1">Cairo, Egypt</h3>
+            <p class="text-slate-400 text-sm mt-2">Explore Giza Pyramids, historic Nile cruises, and ancient wonders.</p>
+            <div class="mt-6 flex justify-between items-center border-t border-slate-800 pt-4">
+              <span class="font-bold text-teal-400">$1,100 <span class="text-xs text-slate-500 font-normal">/ 6 days</span></span>
+              <button onclick="addToPlanner('Cairo, Egypt')" class="text-xs font-semibold bg-slate-700 hover:bg-teal-500 hover:text-slate-950 px-4 py-2 rounded-lg transition">Add to Planner</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. Reykjavik -->
+        <div class="dest-card bg-slate-800/50 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition" data-region="europe">
+          <img src="https://images.unsplash.com/photo-1504893524553-b855bce32c67?auto=format&fit=crop&w=800&q=80" class="h-52 w-full object-cover" alt="Reykjavik">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-teal-400 uppercase">Europe</span>
+            <h3 class="text-xl font-bold text-white mt-1">Reykjavik, Iceland</h3>
+            <p class="text-slate-400 text-sm mt-2">Geothermal lagoons, Northern Lights, and dramatic waterfalls.</p>
+            <div class="mt-6 flex justify-between items-center border-t border-slate-800 pt-4">
+              <span class="font-bold text-teal-400">$1,790 <span class="text-xs text-slate-500 font-normal">/ 5 days</span></span>
+              <button onclick="addToPlanner('Reykjavik, Iceland')" class="text-xs font-semibold bg-slate-700 hover:bg-teal-500 hover:text-slate-950 px-4 py-2 rounded-lg transition">Add to Planner</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. Rio de Janeiro -->
+        <div class="dest-card bg-slate-800/50 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition" data-region="americas">
+          <img src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=800&q=80" class="h-52 w-full object-cover" alt="Rio">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-teal-400 uppercase">Americas</span>
+            <h3 class="text-xl font-bold text-white mt-1">Rio de Janeiro, Brazil</h3>
+            <p class="text-slate-400 text-sm mt-2">Copacabana beach, Sugarloaf Mountain, and vibrant samba culture.</p>
+            <div class="mt-6 flex justify-between items-center border-t border-slate-800 pt-4">
+              <span class="font-bold text-teal-400">$1,220 <span class="text-xs text-slate-500 font-normal">/ 6 days</span></span>
+              <button onclick="addToPlanner('Rio de Janeiro, Brazil')" class="text-xs font-semibold bg-slate-700 hover:bg-teal-500 hover:text-slate-950 px-4 py-2 rounded-lg transition">Add to Planner</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12. Phuket -->
+        <div class="dest-card bg-slate-800/50 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition" data-region="tropical">
+          <img src="https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=800&q=80" class="h-52 w-full object-cover" alt="Phuket">
+          <div class="p-6">
+            <span class="text-xs font-semibold text-teal-400 uppercase">Tropical</span>
+            <h3 class="text-xl font-bold text-white mt-1">Phuket, Thailand</h3>
+            <p class="text-slate-400 text-sm mt-2">Limestone island cliffs, vibrant night markets, and clear seas.</p>
+            <div class="mt-6 flex justify-between items-center border-t border-slate-800 pt-4">
+              <span class="font-bold text-teal-400">$950 <span class="text-xs text-slate-500 font-normal">/ 7 days</span></span>
+              <button onclick="addToPlanner('Phuket, Thailand')" class="text-xs font-semibold bg-slate-700 hover:bg-teal-500 hover:text-slate-950 px-4 py-2 rounded-lg transition">Add to Planner</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE 3: ITINERARY PLANNER TOOL -->
+    <section id="page-planner" class="page-view hidden max-w-4xl mx-auto px-6 py-12">
+      <div class="mb-8">
+        <h2 class="text-4xl font-bold text-white mb-2">Interactive Trip Planner</h2>
+        <p class="text-slate-400">Add destinations and activities to build your custom schedule.</p>
+      </div>
+
+      <div class="bg-slate-800/50 border border-slate-800 p-6 rounded-2xl space-y-4 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <input type="text" id="plannerDestination" placeholder="Destination (e.g. Paris)" class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-teal-500">
+          <input type="text" id="plannerActivity" placeholder="Activity (e.g. Visit Eiffel Tower)" class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-teal-500">
+          <button onclick="addItineraryItem()" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-4 py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+            <i data-lucide="plus" class="w-4 h-4"></i> Add to List
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Plan Output -->
+      <h3 class="text-xl font-bold text-white mb-4">Your Saved Itinerary</h3>
+      <div id="itineraryList" class="space-y-3">
+        <div class="p-4 bg-slate-800/30 border border-slate-800 rounded-xl flex justify-between items-center text-slate-400 text-sm">
+          <span>Your itinerary is currently empty. Add activities above!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: CONTACT & SUPPORT -->
+    <section id="page-contact" class="page-view hidden max-w-3xl mx-auto px-6 py-12">
+      <div class="text-center mb-10">
+        <h2 class="text-4xl font-bold text-white mb-2">Get in Touch</h2>
+        <p class="text-slate-400">Have questions or need help booking custom tours? Send us a message.</p>
+      </div>
+
+      <form onsubmit="event.preventDefault(); alert('Message sent successfully!');" class="bg-slate-800/50 border border-slate-800 p-8 rounded-2xl space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-2 uppercase">Your Name</label>
+            <input type="text" required placeholder="Alex Morgan" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-teal-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-2 uppercase">Your Email</label>
+            <input type="email" required placeholder="alex@example.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-teal-500">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-2 uppercase">Message</label>
+          <textarea rows="4" required placeholder="Tell us about your upcoming travel plans..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-teal-500"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold py-3 rounded-xl transition">Send Message</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="border-t border-slate-800 bg-slate-950 py-8 text-slate-500 text-sm mt-auto">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-2 text-white font-bold">
+        <i data-lucide="compass" class="w-5 h-5 text-teal-400"></i> Wanderlust
+      </div>
+      <p>&copy; 2026 Wanderlust Travel Inc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- MULTI-PAGE ROUTING & INTERACTIVE SCRIPT -->
+  <script>
+    lucide.createIcons();
+
+    // Navigation Switcher Function
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-view').forEach(page => {
+        page.classList.add('hidden');
+      });
+
+      const activePage = document.getElementById(`page-${pageId}`);
+      if (activePage) {
+        activePage.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('text-teal-400', 'font-semibold');
+        btn.classList.add('text-slate-400');
+      });
+
+      const activeNav = document.getElementById(`nav-${pageId}`);
+      if (activeNav) {
+        activeNav.classList.remove('text-slate-400');
+        activeNav.classList.add('text-teal-400', 'font-semibold');
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    // Region Filter Logic
+    function filterRegion(region) {
+      const cards = document.querySelectorAll('.dest-card');
+      const buttons = document.querySelectorAll('.region-btn');
+
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-teal-500', 'text-slate-950');
+        btn.classList.add('bg-slate-800', 'text-slate-300');
+      });
+      event.target.classList.remove('bg-slate-800', 'text-slate-300');
+      event.target.classList.add('bg-teal-500', 'text-slate-950');
+
+      cards.forEach(card => {
+        if (region === 'all' || card.dataset.region === region) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Quick Add to Planner from Destination Card
+    function addToPlanner(destinationName) {
+      document.getElementById('plannerDestination').value = destinationName;
+      document.getElementById('plannerActivity').value = "Guided City Tour";
+      navigateTo('planner');
+    }
+
+    // Itinerary List Logic
+    let items = [];
+    function addItineraryItem() {
+      const destInput = document.getElementById('plannerDestination');
+      const actInput = document.getElementById('plannerActivity');
+
+      if (!destInput.value || !actInput.value) return;
+
+      items.push({ dest: destInput.value, act: actInput.value });
+      
+      destInput.value = '';
+      actInput.value = '';
+
+      renderItinerary();
+    }
+
+    function renderItinerary() {
+      const listContainer = document.getElementById('itineraryList');
+      if (items.length === 0) return;
+
+      listContainer.innerHTML = items.map((item, index) => `
+        <div class="p-4 bg-slate-800/80 border border-slate-700 rounded-xl flex justify-between items-center text-white">
+          <div>
+            <span class="font-bold text-teal-400">${item.dest}</span>
+            <span class="text-slate-300 mx-2">•</span>
+            <span class="text-slate-200">${item.act}</span>
+          </div>
+          <button onclick="deleteItem(${index})" class="text-slate-500 hover:text-red-400 text-xs transition">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function deleteItem(index) {
+      items.splice(index, 1);
+      if (items.length === 0) {
+        document.getElementById('itineraryList').innerHTML = `
+          <div class="p-4 bg-slate-800/30 border border-slate-800 rounded-xl flex justify-between items-center text-slate-400 text-sm">
+            <span>Your itinerary is currently empty. Add activities above!</span>
+          </div>`;
+      } else {
+        renderItinerary();
+      }
+    }
+  </script>
+</body>
+</html>
